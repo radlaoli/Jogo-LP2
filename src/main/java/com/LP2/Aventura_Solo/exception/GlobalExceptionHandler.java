@@ -15,7 +15,8 @@ public class GlobalExceptionHandler {
         return resposta(HttpStatus.NOT_FOUND, e);
     }
 
-    @ExceptionHandler({EnergiaInsuficienteException.class, MissaoIndisponivelException.class, CenarioIndisponivelException.class})
+    @ExceptionHandler({EnergiaInsuficienteException.class, MissaoIndisponivelException.class, CenarioIndisponivelException.class,
+            AventuraFinalizadaException.class})
     public ResponseEntity<Map<String, String>> tratarConflito(Exception e) {
         return resposta(HttpStatus.CONFLICT, e);
     }
