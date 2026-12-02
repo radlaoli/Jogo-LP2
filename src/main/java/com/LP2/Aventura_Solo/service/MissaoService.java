@@ -4,12 +4,13 @@ import java.util.List;
 
 import org.springframework.stereotype.Service;
 
-import com.LP2.Aventura_Solo.model.Item;
-import com.LP2.Aventura_Solo.model.Missao;
-import com.LP2.Aventura_Solo.model.MissaoIndisponivelException;
-import com.LP2.Aventura_Solo.model.MissaoRepositorio;
-import com.LP2.Aventura_Solo.model.Pocao;
-import com.LP2.Aventura_Solo.model.Recompensa;
+import com.LP2.Aventura_Solo.exception.MissaoIndisponivelException;
+import com.LP2.Aventura_Solo.model.item.Item;
+import com.LP2.Aventura_Solo.model.item.Pocao;
+import com.LP2.Aventura_Solo.model.missao.Missao;
+import com.LP2.Aventura_Solo.model.missao.Recompensa;
+import com.LP2.Aventura_Solo.repository.MissaoRepositorio;
+
 
 @Service
 public class MissaoService {

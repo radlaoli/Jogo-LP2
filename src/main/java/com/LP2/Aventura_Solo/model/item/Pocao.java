@@ -1,4 +1,6 @@
-package com.LP2.Aventura_Solo.model;
+package com.LP2.Aventura_Solo.model.item;
+
+import com.LP2.Aventura_Solo.model.personagem.Aventureiro;
 
 public final class Pocao extends Item implements Usavel {
     private final int energiaRecuperada;

@@ -1,8 +1,11 @@
-package com.LP2.Aventura_Solo.model;
+package com.LP2.Aventura_Solo.repository;
 
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+
+import com.LP2.Aventura_Solo.exception.MissaoIndisponivelException;
+import com.LP2.Aventura_Solo.model.missao.Missao;
 
 public final class MissaoRepositorio {
     private final Map<String, Missao> porTitulo = new HashMap<>();

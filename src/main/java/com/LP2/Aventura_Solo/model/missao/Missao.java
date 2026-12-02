@@ -1,6 +1,8 @@
-package com.LP2.Aventura_Solo.model;
+package com.LP2.Aventura_Solo.model.missao;
 
 import lombok.Getter;
+
+import com.LP2.Aventura_Solo.exception.MissaoIndisponivelException;
 
 @Getter 
 public final class Missao {

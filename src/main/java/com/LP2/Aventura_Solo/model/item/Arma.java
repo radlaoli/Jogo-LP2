@@ -1,4 +1,4 @@
-package com.LP2.Aventura_Solo.model;
+package com.LP2.Aventura_Solo.model.item;
 
 import lombok.Getter;
 @Getter 

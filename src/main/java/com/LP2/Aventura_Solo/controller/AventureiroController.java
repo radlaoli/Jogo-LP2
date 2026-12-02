@@ -2,11 +2,12 @@ package com.LP2.Aventura_Solo.controller;
 
 import java.util.List;
 
-import com.LP2.Aventura_Solo.model.Aventureiro;
-import com.LP2.Aventura_Solo.service.AventureiroService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.*;
-import com.LP2.Aventura_Solo.model.Item;
+
+import com.LP2.Aventura_Solo.model.item.Item;
+import com.LP2.Aventura_Solo.model.personagem.Aventureiro;
+import com.LP2.Aventura_Solo.service.AventureiroService;
 
 @RestController
 @RequestMapping("/aventureiro")
@@ -21,8 +22,11 @@ public class AventureiroController {
     }
 
     @PostMapping("/{nome}")
-    public Aventureiro criar(@PathVariable String nome) {
-        return aventureiroService.criar(nome);
+    public Aventureiro criar(
+            @PathVariable String nome,
+            @RequestParam(defaultValue = "GUERREIRO") Aventureiro.Classe classe
+    ) {
+        return aventureiroService.criar(nome, classe);
     }
 
     @PostMapping("/dano/{dano}")
@@ -46,7 +50,17 @@ public class AventureiroController {
     }
 
     @GetMapping("/inventario")
-        public List<Item> listarItensInventario() {
-    return aventureiroService.listarItensInventario();
-}
+    public List<Item> listarItensInventario() {
+        return aventureiroService.listarItensInventario();
+    }
+
+    @GetMapping("/inventario/raridade/{raridade}")
+    public List<Item> filtrarItensPorRaridade(@PathVariable Item.Raridade raridade) {
+        return aventureiroService.filtrarItensPorRaridade(raridade);
+    }
+
+    @GetMapping("/inventario/valor-total")
+    public int calcularValorTotalInventario() {
+        return aventureiroService.calcularValorTotalInventario();
+    }
 }

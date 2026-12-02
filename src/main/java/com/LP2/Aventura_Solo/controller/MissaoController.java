@@ -4,13 +4,14 @@ import java.util.List;
 
 import org.springframework.web.bind.annotation.*;
 
-import com.LP2.Aventura_Solo.model.Aventureiro;
-import com.LP2.Aventura_Solo.model.Item;
-import com.LP2.Aventura_Solo.model.Missao;
-import com.LP2.Aventura_Solo.service.AventureiroService;
-import com.LP2.Aventura_Solo.service.MissaoService;
 
 import lombok.RequiredArgsConstructor;
+
+import com.LP2.Aventura_Solo.model.item.Item;
+import com.LP2.Aventura_Solo.model.missao.Missao;
+import com.LP2.Aventura_Solo.model.personagem.Aventureiro;
+import com.LP2.Aventura_Solo.service.AventureiroService;
+import com.LP2.Aventura_Solo.service.MissaoService;
 
 
 

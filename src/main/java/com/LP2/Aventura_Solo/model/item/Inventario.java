@@ -1,6 +1,8 @@
-package com.LP2.Aventura_Solo.model;
+package com.LP2.Aventura_Solo.model.item;
 import java.util.ArrayList;
 import java.util.List;
+
+import com.LP2.Aventura_Solo.exception.ItemNaoEncontradoException;
 
 public final class Inventario {
     private final int capacidade;
@@ -35,6 +37,23 @@ public final class Inventario {
             }
         }
         throw new ItemNaoEncontradoException("Item \"" + nome + "\" não encontrado no inventário.");
+    }
+
+    public List<Item> filtrarPorRaridade(Item.Raridade raridade) {
+        return itens.stream()
+                .filter(item -> item.getRaridade() == raridade)
+                .toList();
+    }
+
+    public <T extends Item> List<T> filtrarPorTipo(Class<T> tipo) {
+        return itens.stream()
+                .filter(tipo::isInstance)
+                .map(tipo::cast)
+                .toList();
+    }
+
+    public int calcularValorTotal() {
+        return itens.stream().mapToInt(Item::getValor).sum();
     }
 
     public List<Item> getItens() {

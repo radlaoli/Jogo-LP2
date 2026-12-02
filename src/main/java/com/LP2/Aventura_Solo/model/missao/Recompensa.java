@@ -1,6 +1,8 @@
-package com.LP2.Aventura_Solo.model;
+package com.LP2.Aventura_Solo.model.missao;
 
 import lombok.Getter;
+
+import com.LP2.Aventura_Solo.model.item.Item;
 
 @Getter 
 public final class Recompensa {
